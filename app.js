@@ -15,8 +15,13 @@ const fields = {
   era: document.querySelector('#result-era'),
   story: document.querySelector('#result-story'),
   echo: document.querySelector('#result-echo'),
+  career: document.querySelector('#result-career'),
+  love: document.querySelector('#result-love'),
+  turningPoint: document.querySelector('#result-turning-point'),
+  legacy: document.querySelector('#result-legacy'),
   message: document.querySelector('#result-message')
 };
+const portrait = document.querySelector('#result-portrait');
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -35,6 +40,8 @@ form.addEventListener('submit', (event) => {
     for (const [key, element] of Object.entries(fields)) {
       element.textContent = currentStory[key];
     }
+    portrait.src = currentStory.portrait;
+    portrait.alt = currentStory.portraitAlt;
     result.hidden = false;
     result.focus({ preventScroll: true });
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -55,7 +62,7 @@ document.querySelector('#again-button').addEventListener('click', () => {
 
 copyButton.addEventListener('click', async () => {
   if (!currentStory) return;
-  const text = `${currentStory.name}: ${currentStory.role} di ${currentStory.place} (${currentStory.era})\n\n${currentStory.opening}\n\n${currentStory.story}\n\n${currentStory.echo}\n\n${currentStory.message}\n\nKisah fiksi untuk hiburan — Sebelum Ini`;
+  const text = `${currentStory.name}: ${currentStory.role} di ${currentStory.place} (${currentStory.era})\n\n${currentStory.opening}\n\n${currentStory.story}\n\nPekerjaan\n${currentStory.career}\n\nKisah cinta\n${currentStory.love}\n\nTitik balik\n${currentStory.turningPoint}\n\nJejak yang tertinggal\n${currentStory.legacy}\n\n${currentStory.echo}\n\n${currentStory.message}\n\nKisah fiksi untuk hiburan — Sebelum Ini`;
   try {
     await navigator.clipboard.writeText(text);
     copyStatus.textContent = 'Kisah berhasil disalin.';

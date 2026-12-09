@@ -1,6 +1,6 @@
 # Sebelum Ini
 
-Website satu halaman untuk membuat kisah *past life* fiksi dari nama panggilan, bulan lahir, dan sifat. Cerita dibuat langsung di browser tanpa login, layanan AI, atau penyimpanan data.
+Website satu halaman untuk membuat kisah *past life* fiksi dari nama panggilan, bulan lahir, dan sifat. Setiap hasil memiliki ilustrasi tokoh dan bagian pekerjaan, kisah cinta, titik balik, serta warisan. Cerita dibuat langsung di browser tanpa login, layanan AI, atau penyimpanan data. Ilustrasi dibuat sekali dan disimpan sebagai aset statis.
 
 ## Menjalankan lokal
 

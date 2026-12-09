@@ -27,3 +27,22 @@ test('does not return the same story for every answer', () => {
     .map((name) => generateStory({ ...valid, name }).role);
   assert.ok(new Set(stories).size > 1);
 });
+
+test('includes a portrait and complete life chapters for every possible story', () => {
+  const stories = new Map();
+  for (const month of ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember']) {
+    for (const trait of ['penasaran', 'penyayang', 'pemberani', 'pemimpi']) {
+      for (const name of ['Alya', 'Bima', 'Citra', 'Damar']) {
+        const story = generateStory({ name, month, trait });
+        stories.set(story.role, story);
+      }
+    }
+  }
+  assert.equal(stories.size, 8);
+  for (const story of stories.values()) {
+    for (const field of ['portrait', 'portraitAlt', 'love', 'career', 'turningPoint', 'legacy']) {
+      assert.ok(story[field], `${story.role}: ${field} should be present`);
+    }
+    assert.match(story.portrait, /^\.\/images\/[a-z-]+\.jpg$/);
+  }
+});
