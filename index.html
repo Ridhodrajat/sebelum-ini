@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111932">
+  <meta name="description" content="Buat kisah past life imajinatif dari nama, bulan lahir, dan sifatmu. Cerita ringan untuk hiburan, tanpa login dan tanpa menyimpan data.">
+  <title>Sebelum Ini — Kisah yang mungkin pernah kamu jalani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0,0;9..144,500,0,0;9..144,600,0,0&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#atas" aria-label="Sebelum Ini, kembali ke awal halaman">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>sebelum ini</span>
+      </a>
+      <span class="header-note">Sebuah eksperimen cerita</span>
+    </header>
+
+    <main id="atas">
+      <section class="intro" aria-labelledby="hero-title">
+        <div class="intro-copy">
+          <p class="opening-line">Ada cerita yang belum pernah kita ingat.</p>
+          <h1 id="hero-title">Siapa kamu<br>di <em>kehidupan lain?</em></h1>
+          <p class="intro-description">Isi tiga hal sederhana. Kami akan merangkainya menjadi sebuah kisah tentang dirimu di masa yang tak pernah ada.</p>
+          <a class="text-link" href="#mulai">Mulai membaca kisahmu <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="orb-halo"></div>
+          <div class="orb">
+            <div class="orb-inner"></div>
+            <span class="orb-symbol">✦</span>
+          </div>
+          <span class="orb-caption">semua kisah bermula<br>dari rasa ingin tahu</span>
+        </div>
+      </section>
+
+      <section class="reading" id="mulai" aria-labelledby="form-title">
+        <div class="reading-heading">
+          <span class="section-symbol" aria-hidden="true">✳</span>
+          <div>
+            <h2 id="form-title">Buka satu kemungkinan</h2>
+            <p>Tidak ada jawaban benar. Pilih yang terasa paling dekat denganmu.</p>
+          </div>
+        </div>
+
+        <form id="story-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nickname">Nama panggilan</label>
+              <input id="nickname" name="nickname" type="text" autocomplete="nickname" maxlength="40" placeholder="Misalnya, Nara" required>
+            </div>
+            <div class="field">
+              <label for="month">Bulan lahir</label>
+              <div class="select-wrap">
+                <select id="month" name="month" required>
+                  <option value="">Pilih bulan</option>
+                  <option value="januari">Januari</option>
+                  <option value="februari">Februari</option>
+                  <option value="maret">Maret</option>
+                  <option value="april">April</option>
+                  <option value="mei">Mei</option>
+                  <option value="juni">Juni</option>
+                  <option value="juli">Juli</option>
+                  <option value="agustus">Agustus</option>
+                  <option value="september">September</option>
+                  <option value="oktober">Oktober</option>
+                  <option value="november">November</option>
+                  <option value="desember">Desember</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="traits">
+            <legend>Sifat yang paling dekat denganmu</legend>
+            <div class="trait-options">
+              <label class="trait-option"><input type="radio" name="trait" value="penasaran" required><span>Selalu penasaran</span></label>
+              <label class="trait-option"><input type="radio" name="trait" value="penyayang"><span>Suka merawat</span></label>
+              <label class="trait-option"><input type="radio" name="trait" value="pemberani"><span>Berani mencoba</span></label>
+              <label class="trait-option"><input type="radio" name="trait" value="pemimpi"><span>Senang berimajinasi</span></label>
+            </div>
+          </fieldset>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Temukan kisahku</button>
+            <p>Jawabanmu hanya dipakai di halaman ini.</p>
+          </div>
+        </form>
+      </section>
+
+      <section id="result" class="result" aria-labelledby="result-title" tabindex="-1" hidden>
+        <div class="result-topline"><span>Potongan kisah untuk <span id="result-name"></span></span><span aria-hidden="true">✦</span></div>
+        <p class="result-opening" id="result-opening"></p>
+        <h2 id="result-title"><span id="result-role"></span><br><em>di <span id="result-place"></span></em></h2>
+        <p class="result-era" id="result-era"></p>
+        <div class="result-body">
+          <p id="result-story"></p>
+          <p id="result-echo"></p>
+        </div>
+        <div class="result-message"><span aria-hidden="true">✳</span><p id="result-message"></p></div>
+        <div class="result-actions">
+          <button id="copy-button" class="secondary-button" type="button">Salin kisah</button>
+          <button id="again-button" class="plain-button" type="button">Isi ulang form</button>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>sebelum ini <span aria-hidden="true">✳</span></span>
+      <p>Kisah ini sepenuhnya fiksi untuk hiburan. Bukan pembacaan spiritual atau fakta tentang masa lalu.</p>
+    </footer>
+  </div>
+</body>
+</html>
